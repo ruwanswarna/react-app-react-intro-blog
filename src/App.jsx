@@ -1,15 +1,20 @@
-// import componentsImg from "./assets/components.png";
+import { useState } from "react";
 import { CORE_CONCEPTS } from "./data.js";
+import { EXAMPLES } from "./data.js";
 import Header from "./components/Header/Header.jsx";
 import CoreConcept from "./components/CoreConcept/CoreConcept.jsx";
 import TabButton from "./components/TabButton/TabButton.jsx";
 
-const handleSelect = function (selectedButton) {
-	//selectedButton --> 'components', 'jsx', 'props', 'state'
-	console.log(selectedButton);
-};
-
 function App() {
+	const [selectedTopic, setSelectedTopic] = useState("components"); //returns an array of two values
+
+	const handleSelect = function (selectedButton) {
+		//selectedButton --> 'components', 'jsx', 'props', 'state'
+		//setSelectedTopic(selectedButton);
+		setSelectedTopic(selectedButton);
+		console.log(selectedTopic);
+	};
+	console.log("APP COMPONENT EXECUTING");
 	return (
 		<div>
 			{/* <Header></Header> */}
@@ -39,13 +44,17 @@ function App() {
 							Components
 						</TabButton>
 						<TabButton onSelect={() => handleSelect("jsx")}>JSX</TabButton>
-						<TabButton onSelect={() => handleSelect("content")}>
-							Content
-						</TabButton>
 						<TabButton onSelect={() => handleSelect("props")}>Props</TabButton>
 						<TabButton onSelect={() => handleSelect("state")}>State</TabButton>
 					</menu>
-					Dynamic Content
+
+					<div id="tab-content">
+						<h3>{EXAMPLES[selectedTopic].title}</h3>
+						<p>{EXAMPLES[selectedTopic].description}</p>
+						<pre>
+							<code>{EXAMPLES[selectedTopic].code}</code>
+						</pre>
+					</div>
 				</section>
 			</main>
 		</div>
